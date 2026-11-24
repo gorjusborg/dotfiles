@@ -48,6 +48,14 @@ if [ -d "$GCLOUD_BIN" ]; then
 fi
 
 {{ end -}}
+# pnpm global packages (`pnpm add -g`) need PNPM_HOME set; this does what
+# `pnpm setup` would append to ~/.bashrc, with one location on every OS
+export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
 # mise shims, so mise tools (e.g. nvim as $EDITOR) work outside interactive
 # shells; `mise activate` in .bashrc takes over in interactive ones
 MISE_SHIMS="$HOME/.local/share/mise/shims"
