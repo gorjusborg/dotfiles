@@ -14,8 +14,9 @@ function cmd_exists() {
 }
 
 {{ if not .ephemeral -}}
-# start tmux if available
-if [[ $(command -v tmux ) && -z "$TMUX" ]]; then
+# start tmux if available, except in a Rex pane (Rex sets REX_BLOCK there),
+# where Rex already provides tabs and splits
+if [[ -z "$REX_BLOCK" && $(command -v tmux ) && -z "$TMUX" ]]; then
   exec $SHELL -c 'tmux new-session'
 fi
 

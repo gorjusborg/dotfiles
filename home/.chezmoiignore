@@ -24,3 +24,6 @@ Documents/WindowsPowerShell
 .config/mise/config.idexx.toml
 .config/mise/config.home.toml
 {{ end }}
+
+# Created by rex-navigator.nvim's :RexNavigatorInstall (its lazy.nvim build hook)
+.config/rex/rex-navigator.lua
