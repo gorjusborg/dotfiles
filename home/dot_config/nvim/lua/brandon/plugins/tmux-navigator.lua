@@ -1,5 +1,7 @@
 return {
 	"christoomey/vim-tmux-navigator",
+	-- in a Rex pane (and not in tmux inside one), rex-navigator.nvim handles these keys
+	cond = vim.env.TMUX != nil,
 	cmd = {
 		"TmuxNavigateLeft",
 		"TmuxNavigateDown",
