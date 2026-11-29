@@ -2,7 +2,8 @@
   name = gorjusborg
   email = 764157+gorjusborg@users.noreply.github.com
   useConfigOnly = true
-{{- if not .ephemeral }}
+{{- /* The .pub file comes from KeePassXC (run_onchange_after_40-ssh-pubkeys); without secrets, let ssh pick keys itself (e.g. a forwarded agent). */}}
+{{- if .secrets }}
 
 [core]
   sshCommand = "ssh -i {{ .sshKeyPersonal }} -o IdentitiesOnly=yes"

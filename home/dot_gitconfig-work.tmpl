@@ -2,6 +2,9 @@
   name = {{ .workGitName }}
   email = {{ .workGitEmail }}
   useConfigOnly = true
+{{- /* See .gitconfig-personal: the .pub file exists only with secrets. */}}
+{{- if .secrets }}
 
 [core]
   sshCommand = "ssh -i {{ .sshKeyWork }} -o IdentitiesOnly=yes"
+{{- end }}
